@@ -1,11 +1,12 @@
-﻿namespace FLOSSLOOP
+﻿namespace FLOSSLOOP.Views
 {
-    partial class Form1
+    partial class FormUtama
     {
         /// <summary>
         ///  Required designer variable.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
+        private Panel PanelUtama;
 
         /// <summary>
         ///  Clean up any resources being used.
@@ -28,10 +29,28 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            PanelUtama = new Panel();
+            SuspendLayout();
+            // 
+            // PanelUtama
+            // 
+            PanelUtama.Dock = DockStyle.Fill;
+            PanelUtama.Location = new Point(0, 0);
+            PanelUtama.Name = "PanelUtama";
+            PanelUtama.Size = new Size(1060, 640);
+            PanelUtama.TabIndex = 0;
+            // 
+            // FormUtama
+            // 
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Text = "Form1";
+            ClientSize = new Size(1280, 800);
+            MinimumSize = new Size(900, 720);
+            StartPosition = FormStartPosition.CenterScreen;
+            WindowState = FormWindowState.Maximized;
+            Controls.Add(PanelUtama);
+            Name = "FormUtama";
+            Text = "FLOSSLOOP";
+            ResumeLayout(false);
         }
 
         #endregion

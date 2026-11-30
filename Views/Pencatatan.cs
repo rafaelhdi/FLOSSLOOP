@@ -13,6 +13,7 @@ namespace FLOSSLOOP.Views
     public partial class FormPencatatan : Form
     {
         private readonly User _user;
+        private readonly FormUtama? _formUtama;
         private readonly HasilPanenController _controller = new HasilPanenController();
         private readonly bool _bisaEdit;
 
@@ -34,9 +35,10 @@ namespace FLOSSLOOP.Views
         private readonly Color hijauMuda = Color.FromArgb(232, 245, 233);
         private readonly Color latar = Color.FromArgb(240, 240, 240);
 
-        public FormPencatatan(User user)
+        public FormPencatatan(User user, FormUtama? formUtama = null)
         {
             _user = user;
+            _formUtama = formUtama;
             // Pegawai: CRUD_ -> boleh simpan. Pemilik: hanya View_ -> read-only.
             _bisaEdit = user.CanAccess("CRUD_Panen");
 
@@ -72,7 +74,13 @@ namespace FLOSSLOOP.Views
 
             Label lblKeluar = BuatMenu("Keluar", Color.Black, false);
             lblKeluar.Dock = DockStyle.Bottom;
-            lblKeluar.Click += (s, e) => Close();
+            lblKeluar.Click += (s, e) =>
+            {
+                if (_formUtama != null)
+                    _formUtama.BukaFormDiPanel(new LoginForm(_formUtama));
+                else
+                    Close();
+            };
 
             // Info user yang sedang login
             Label lblUser = new Label

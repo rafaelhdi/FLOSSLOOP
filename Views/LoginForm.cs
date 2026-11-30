@@ -13,11 +13,17 @@ namespace FLOSSLOOP.Views
     public partial class LoginForm : Form
     {
         private readonly LoginController _loginController = new LoginController();
+        private readonly FormUtama? _formUtama;
 
         public LoginForm()
         {
             InitializeComponent();
             this.AcceptButton = buttonLogin;
+        }
+
+        public LoginForm(FormUtama formUtama) : this()
+        {
+            _formUtama = formUtama;
         }
 
         // 2. Fungsi ini otomatis jalan saat tombol hijau di desain diklik
@@ -32,11 +38,18 @@ namespace FLOSSLOOP.Views
                 {
                     MessageBox.Show($"Selamat datang, {user.Nama} ({user.Role})!", "Login Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    // Pindah ke form Pencatatan Hasil Panen, bawa data user (untuk pengecekan role)
-                    FormPencatatan mainForm = new FormPencatatan(user);
-                    mainForm.FormClosed += (s, args) => Application.Exit();
-                    mainForm.Show();
-                    this.Hide();
+                    // Pindah ke form Pencatatan Hasil Panen di dalam FormUtama, bawa data user
+                    if (_formUtama != null)
+                    {
+                        _formUtama.BukaFormDiPanel(new FormPencatatan(user, _formUtama));
+                    }
+                    else
+                    {
+                        FormPencatatan mainForm = new FormPencatatan(user);
+                        mainForm.FormClosed += (s, args) => Application.Exit();
+                        mainForm.Show();
+                        this.Hide();
+                    }
                 }
                 else
                 {
@@ -57,7 +70,8 @@ namespace FLOSSLOOP.Views
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
-
+            panelCard.Left = Math.Max(0, (ClientSize.Width - panelCard.Width) / 2);
+            panelCard.Top = Math.Max(0, (ClientSize.Height - panelCard.Height) / 2);
         }
     }
 }
